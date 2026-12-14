@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe Mellow | slow moments, warm coffee</title>
+<style>
+:root{--paper:#f4f0e9;--ink:#303a32;--muted:#77766b;--brown:#604735;--line:#c9c3b8;--dark:#171916}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.view{display:none}
+.view.is-active{display:block}
+
+/* Home styles */
+.top-photo{height:46vh;min-height:270px;max-height:570px;background:linear-gradient(#0002,#0002),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85') center 48%/cover;position:relative}
+.top-photo:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:42px;background:var(--paper);clip-path:polygon(0 40%,5% 72%,12% 60%,18% 84%,26% 54%,34% 78%,42% 48%,51% 75%,60% 52%,68% 83%,77% 46%,86% 72%,94% 49%,100% 70%,100% 100%,0 100%)}
+.paper-intro{position:relative;text-align:center;padding:52px 22px 70px;background-color:var(--paper);background-image:radial-gradient(#d8d0c4 0.7px,transparent .7px);background-size:18px 18px}
+.brand{font-size:clamp(48px,11vw,86px);font-weight:400;letter-spacing:.13em;line-height:1.15;margin:8px 0 4px}
+.open-date{font-size:clamp(14px,3.5vw,23px);letter-spacing:.18em;margin:10px 0 52px}
+.tagline{font-size:clamp(17px,4vw,25px);letter-spacing:.16em;margin:0 auto 55px}
+.menu-cta{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:-22px auto 42px;padding:12px 34px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;letter-spacing:.18em;cursor:pointer;transition:background .25s,color .25s}
+.menu-cta span{font:10px Arial,sans-serif;letter-spacing:.32em}
+.menu-cta strong{font-size:15px;font-weight:400;letter-spacing:.08em}
+.menu-cta:hover{background:var(--ink);color:var(--paper)}
+.details{display:flex;justify-content:center;align-items:center;gap:36px;max-width:720px;margin:auto;text-align:left;font-size:15px}
+.mapbox{width:150px;height:120px;border:1px solid var(--ink);display:grid;place-content:center;text-align:center;letter-spacing:.15em;flex-shrink:0}
+.mapbox span{font-size:27px}
+.detail-lines p{margin:7px 0}
+.gallery-strip{display:grid;grid-template-columns:repeat(3,1fr);height:190px;overflow:hidden}
+.gallery-strip img{width:100%;height:100%;object-fit:cover}
+.section{padding:78px 22px;max-width:1000px;margin:auto}
+.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.28em;font:12px Arial,sans-serif;color:var(--muted)}
+.home-view h2{text-align:center;font-size:clamp(34px,7vw,52px);font-weight:400;letter-spacing:.08em;margin:5px 0 28px}
+.intro-copy{max-width:650px;text-align:center;margin:auto;font-size:16px}
+.feature{min-height:690px;position:relative;background:linear-gradient(180deg,#0005,#0003),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=90') center/cover;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 22px}
+.feature:before{content:"_enjoy your day_";position:absolute;top:34px;left:7%;font:18px Georgia,serif;letter-spacing:.08em}
+.feature-script{font-family:cursive;font-size:clamp(76px,18vw,150px);font-style:italic;line-height:1;margin:0}
+.feature small{display:block;letter-spacing:.18em;font:11px Arial,sans-serif;margin-top:22px}
+.info-band{background:#e8e1d7;padding:65px 20px}
+.info-inner{max-width:720px;margin:auto}
+.info-inner p{border-bottom:1px solid #c9c0b4;padding:12px 0;margin:0}
+.info-inner b{display:inline-block;width:115px;font-weight:400}
+.footer{text-align:center;padding:40px 20px;background:var(--dark);color:#eee8de}
+.footer .brand-small{font-size:28px;letter-spacing:.15em}
+.footer p{font:11px Arial,sans-serif;letter-spacing:.15em;color:#c7c2b9}
+.note{font:11px Arial,sans-serif;text-align:center;color:#777;padding:12px}
+
+/* Menu view styles */
+.menu-hero{padding:22px 18px 48px;text-align:center;background-image:radial-gradient(#d8d0c4 .7px,transparent .7px);background-size:18px 18px}
+.back{display:inline-block;margin:4px 0 26px;font:12px Arial,sans-serif;letter-spacing:.14em;border-bottom:1px solid var(--ink);background:transparent;border-top:0;border-left:0;border-right:0;color:var(--ink);padding:0 0 5px;cursor:pointer}
+.menu-hero .eyebrow{font:11px Arial,sans-serif;letter-spacing:.3em;color:var(--muted)}
+.menu-hero h1{font-size:clamp(42px,10vw,68px);font-weight:400;letter-spacing:.13em;margin:5px 0}
+.lead{letter-spacing:.12em;margin:8px 0 0}
+.wrap{max-width:1080px;margin:auto;padding:36px 22px 70px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+.item{min-width:0}
+.item img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e5ddd1}
+.item-copy{padding:10px 2px 0}
+.item h2{font-size:19px;font-weight:400;letter-spacing:.05em;margin:0}
+.item p{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:4px 0 7px}
+.item strong{font-size:14px;font-weight:400;letter-spacing:.08em}
+.menu-footer{text-align:center;background:var(--dark);color:#eee8de;padding:28px 15px;font-size:20px;letter-spacing:.15em}
+.menu-footer small{display:block;font:10px Arial,sans-serif;letter-spacing:.12em;color:#c7c2b9;margin-top:7px}
+
+/* BGM control */
+.music-control{position:fixed;right:14px;bottom:18px;z-index:20;border:1px solid #e8e1d7;background:#252820;color:#f4f0e9;border-radius:30px;padding:11px 16px;font:12px Arial,sans-serif;letter-spacing:.08em;box-shadow:0 4px 18px #0003;cursor:pointer}
+.music-control:focus-visible,.menu-cta:focus-visible,.back:focus-visible{outline:3px solid #b58a5a;outline-offset:3px}
+
+@media(min-width:760px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px}
+  .wrap{padding-top:50px}
+}
+@media(max-width:600px){
+  .top-photo{height:38vh;min-height:240px}
+  .paper-intro{padding:38px 16px 48px}
+  .open-date{margin-bottom:38px}
+  .tagline{margin-bottom:38px}
+  .details{gap:14px;font-size:12px}
+  .mapbox{width:105px;height:100px}
+  .detail-lines p{margin:5px 0}
+  .gallery-strip{height:125px}
+  .section{padding:58px 18px}
+  .feature{min-height:570px}
+  .menu-cta{margin:-12px auto 32px;padding:11px 28px}
+  .info-inner b{width:95px}
+}
+@media(max-width:380px){
+  .grid{gap:22px 13px}
+  .item h2{font-size:16px}
+  .item p{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- HOME VIEW -->
+<div id="homeView" class="view home-view is-active">
+  <div class="top-photo" role="img" aria-label="落ち着いたカフェの店内"></div>
+  <header class="paper-intro">
+    <div class="eyebrow">coffee, sweets & quiet time</div>
+    <h1 class="brand">Cafe Mellow</h1>
+    <div class="open-date">◆ &nbsp; A PLACE TO SLOW DOWN &nbsp; ◆</div>
+    <p class="tagline">「日々の暮らしに、癒しと幸福を。」</p>
+    <button class="menu-cta" id="openMenuBtn" type="button"><span>MENU</span><strong>メニューを見る　→</strong></button>
+    <div class="details">
+      <div class="mapbox"><span>⌖</span>MAP</div>
+      <div class="detail-lines">
+        <p>◆ ゆったりと過ごせる小さなカフェ</p>
+        <p>◷ 10:00〜18:00</p>
+        <p>休 水曜日</p>
+        <p>※営業時間等はデモ用の設定です</p>
+      </div>
+    </div>
+  </header>
+  <div class="gallery-strip">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80" alt="カフェの食事">
+    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="" onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80'">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="ケーキ">
+  </div>
+  <section class="section" id="about">
+    <div class="eyebrow">our story</div>
+    <h2>Welcome</h2>
+    <p class="intro-copy">忙しい毎日のなかに、少しだけ立ち止まる時間を。Cafe Mellowは、香り豊かなコーヒーと季節のスイーツを楽しみながら、自分らしい時間を過ごせる場所をイメージした架空のカフェです。</p>
+  </section>
+  <section class="feature">
+    <div><p class="feature-script">slow day</p><small>TAKE A BREATH, ENJOY YOUR COFFEE</small></div>
+  </section>
+  <section class="info-band" id="info">
+    <div class="info-inner">
+      <div class="eyebrow">visit us</div>
+      <h2>Information</h2>
+      <p><b>営業時間</b>10:00〜18:00（サンプル）</p>
+      <p><b>定休日</b>水曜日（サンプル）</p>
+      <p><b>店舗について</b>学習用の架空店舗です。住所・電話番号は設定していません。</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="brand-small">Cafe Mellow</div>
+    <p>COFFEE · SWEETS · SLOW MOMENTS</p>
+    <p>© Cafe Mellow — DEMO WEBSITE</p>
+  </footer>
+  <div class="note">※このサイトはホームページ制作学習用のデモです。メニュー価格・営業時間は架空のサンプルです。</div>
+</div>
+
+<!-- MENU VIEW -->
+<div id="menuView" class="view menu-view">
+  <header class="menu-hero">
+    <button class="back" id="backHomeBtn" type="button">← BACK TO HOME</button>
+    <div class="eyebrow">COFFEE · SWEETS · SLOW MOMENTS</div>
+    <h1>Our Menu</h1>
+    <p class="lead">お気に入りの一杯と、甘いひとときを。</p>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="ブレンドコーヒー" loading="lazy">
+        <div class="item-copy"><h2>ブレンドコーヒー</h2><p>深い香りと、すっきりとした後味。</p><strong>¥480</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="カフェラテ" loading="lazy">
+        <div class="item-copy"><h2>カフェラテ</h2><p>エスプレッソとミルクのまろやかな一杯。</p><strong>¥550</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85" alt="カプチーノ" loading="lazy">
+        <div class="item-copy"><h2>カプチーノ</h2><p>ふんわりフォームミルクをのせて。</p><strong>¥560</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="キャラメルラテ" loading="lazy">
+        <div class="item-copy"><h2>キャラメルラテ</h2><p>キャラメルの甘い香りが広がるラテ。</p><strong>¥600</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="アイスコーヒー" loading="lazy">
+        <div class="item-copy"><h2>アイスコーヒー</h2><p>すっきり冷たい、定番の味わい。</p><strong>¥480</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="季節のケーキ" loading="lazy">
+        <div class="item-copy"><h2>季節のケーキ</h2><p>季節の素材を楽しむ本日のケーキ。</p><strong>¥620</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=900&q=85" alt="チーズケーキ" loading="lazy">
+        <div class="item-copy"><h2>チーズケーキ</h2><p>なめらかで濃厚、コーヒーと好相性。</p><strong>¥580</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=900&q=85" alt="フレンチトースト" loading="lazy">
+        <div class="item-copy"><h2>フレンチトースト</h2><p>外は香ばしく、中はふんわり。</p><strong>¥680</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="季節のタルト" loading="lazy">
+        <div class="item-copy"><h2>季節のタルト</h2><p>フルーツを飾った彩り豊かなタルト。</p><strong>¥650</strong></div>
+      </article>
+      <article class="item">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="バタークロワッサン" loading="lazy">
+        <div class="item-copy"><h2>バタークロワッサン</h2><p>香ばしく焼き上げたサクサク食感。</p><strong>¥380</strong></div>
+      </article>
+    </div>
+  </main>
+  <footer class="menu-footer">Cafe Mellow<small>MENU · DRINK & SWEETS</small></footer>
+</div>
+
+<button class="music-control" id="musicToggle" type="button" aria-pressed="false">♫ BGMを再生</button>
+
+<script>
+(() => {
+  const homeView = document.getElementById('homeView');
+  const menuView = document.getElementById('menuView');
+  const openMenuBtn = document.getElementById('openMenuBtn');
+  const backHomeBtn = document.getElementById('backHomeBtn');
+
+  function showView(target) {
+    const isMenu = target === 'menu';
+    homeView.classList.toggle('is-active', !isMenu);
+    menuView.classList.toggle('is-active', isMenu);
+    document.title = isMenu ? 'Menu | Cafe Mellow' : 'Cafe Mellow | slow moments, warm coffee';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  openMenuBtn.addEventListener('click', () => showView('menu'));
+  backHomeBtn.addEventListener('click', () => showView('home'));
+
+  const button = document.getElementById('musicToggle');
+  let audioContext = null;
+  let masterGain = null;
+  let timer = null;
+  let playing = false;
+  let step = 0;
+  const chords = [
+    [261.63, 329.63, 392.00],
+    [220.00, 261.63, 329.63],
+    [174.61, 220.00, 261.63],
+    [196.00, 246.94, 293.66]
+  ];
+
+  function playSoftChord() {
+    if (!audioContext || !masterGain || !playing) return;
+    const now = audioContext.currentTime;
+    const chord = chords[step % chords.length];
+    chord.forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const voiceGain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency / 2;
+      filter.type = 'lowpass';
+      filter.frequency.value = 650;
+      voiceGain.gain.setValueAtTime(0.0001, now);
+      voiceGain.gain.linearRampToValueAtTime(index === 0 ? 0.10 : 0.065, now + 1.8);
+      voiceGain.gain.setTargetAtTime(0.0001, now + 5.2, 1.1);
+      oscillator.connect(filter);
+      filter.connect(voiceGain);
+      voiceGain.connect(masterGain);
+      oscillator.start(now);
+      oscillator.stop(now + 9);
+    });
+    step += 1;
+  }
+
+  async function startMusic() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      button.textContent = 'このブラウザではBGMを再生できません';
+      return;
+    }
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = 0.18;
+      masterGain.connect(audioContext.destination);
+    }
+    await audioContext.resume();
+    playing = true;
+    playSoftChord();
+    timer = window.setInterval(playSoftChord, 6500);
+    button.textContent = 'Ⅱ BGMを停止';
+    button.setAttribute('aria-pressed', 'true');
+  }
+
+  async function stopMusic() {
+    playing = false;
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+    if (masterGain && audioContext) {
+      masterGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.25);
+    }
+    button.textContent = '♫ BGMを再生';
+    button.setAttribute('aria-pressed', 'false');
+  }
+
+  button.addEventListener('click', async () => {
+    if (playing) await stopMusic();
+    else await startMusic();
+  });
+})();
+</script>
+</body>
+</html>
